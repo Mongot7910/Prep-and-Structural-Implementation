@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio Website">
+<title>My Portfolio</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: white;
+    color: black;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#welcomeMessage {
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+section {
+    padding: 25px;
+}
+
+.project-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.project {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+.project img {
+    width: 200px;
+    height: 150px;
+    border-radius: 8px;
+}
+
+.featured-box {
+    border: 2px solid #333;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+footer {
+    text-align: center;
+    background-color: #f4f4f4;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+#formStatus {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Modal */
+
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+}
+
+/* Dark Mode */
+
+.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode header {
+    background-color: black;
+}
+
+.dark-mode footer {
+    background-color: #222;
+    color: white;
+}
+
+.dark-mode .featured-box,
+.dark-mode .project {
+    background-color: #333;
+    color: white;
+    border-color: white;
+}
+
+.dark-mode .modal-content {
+    background-color: #333;
+    color: white;
+}
+
+.dark-mode a {
+    color: #66b2ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Welcome Modal -->
+
+<div id="welcomeModal" class="modal">
+    <div class="modal-content">
+        <h2>Welcome!</h2>
+
+        <p>
+            This page is a work in progress.
+            Thank you for visiting my portfolio.
+        </p>
+
+        <button id="closeModalBtn">
+            Close
+        </button>
+    </div>
+</div>
+
+<header>
+
+    <h1>My Portfolio</h1>
+
+    <p id="welcomeMessage">
+        Welcome to My Portfolio!
+    </p>
+
+    <label>
+        <input type="checkbox" id="darkModeToggle">
+        Dark Mode
+    </label>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#featured">Featured Content</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main>
+
+<section id="about">
+
+    <h2>About Me</h2>
+
+    <p>
+        Hello! My name is Monique. I am an ECPI student
+        interested in web development, JavaScript,
+        automation, and technology.
+    </p>
+
+    <h3>Skills & Technologies</h3>
+
+    <ul id="skillsList"></ul>
+
+</section>
+
+<section id="featured">
+
+    <h2>Featured Content</h2>
+
+    <div id="universityResources" class="featured-box">
+
+        <h3>University Resources</h3>
+
+        <p>
+            Access the ECPI Student Portal below:
+        </p>
+
+        <a href="https://vb.ecpi.net/" target="_blank">
+            ECPI Student Portal
+        </a>
+
+    </div>
+
+    <div id="personalProjects" class="featured-box">
+
+        <h3>Personal Projects</h3>
+
+        <p>
+            Automations Menu GitHub Project
+        </p>
+
+        <a href="https://github.com/Mongot7910/Automations-Menu.git" target="_blank">
+
+            <img
+            src="https://via.placeholder.com/200x150?text=Automations+Menu"
+            alt="Automations Menu">
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Projects Section -->
+
+<section id="projects">
+
+    <h2>Projects</h2>
+
+    <div id="projectContainer" class="project-container"></div>
+
+</section>
+
+<section id="contact">
+
+    <h2>Contact Me</h2>
+
+    <form>
+
+        <label for="name">Sender Name:</label>
+
+        <input
+            type="text"
+            id="name"
+            required>
+
+        <label for="email">Email Address:</label>
+
+        <input
+            type="email"
+            id="email"
+            required>
+
+        <label for="subject">Subject:</label>
+
+        <input
+            type="text"
+            id="subject"
+            required>
+
+        <label for="message">Message:</label>
+
+        <textarea
+            id="message"
+            rows="5"
+            required></textarea>
+
+        <button
+            type="submit"
+            id="submitBtn">
+
+            Submit
+
+        </button>
+
+        <p id="formStatus"></p>
+
+    </form>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>&copy; 2026 My Portfolio</p>
+
+</footer>
+
+<script>
+
+// Skills Array
+
+const skills = [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Git",
+    "GitHub"
+];
+
+const skillsList =
+    document.getElementById("skillsList");
+
+skills.forEach(function(skill){
+
+    const li =
+        document.createElement("li");
+
+    li.textContent = skill;
+
+    skillsList.appendChild(li);
+
+});
+
+// =====================================
+// PROJECT OBJECTS
+// =====================================
+
+const project1 = {
+    title: "Automations Menu",
+    summary:
+        "A GitHub project focused on simplifying automation tasks.",
+    image:
+        "https://via.placeholder.com/200x150?text=Automations+Menu",
+    repository:
+        "https://github.com/Mongot7910/Automations-Menu.git"
+};
+
+const project2 = {
+    title: "Portfolio Website",
+    summary:
+        "A personal portfolio showcasing web development skills.",
+    image:
+        "https://via.placeholder.com/200x150?text=Portfolio+Website",
+    repository:
+        "https://github.com/Mongot7910"
+};
+
+const project3 = {
+    title: "Future Project",
+    summary:
+        "A placeholder project for future development work.",
+    image:
+        "https://via.placeholder.com/200x150?text=Future+Project",
+    repository:
+        "https://github.com/Mongot7910"
+};
+
+// Array of Objects
+
+const projects = [
+    project1,
+    project2,
+    project3
+];
+
+// Session Storage
+
+let storedProjects;
+
+if (!sessionStorage.getItem("portfolioProjects")) {
+
+    sessionStorage.setItem(
+        "portfolioProjects",
+        JSON.stringify(projects)
+    );
+
+    storedProjects = projects;
+
+} else {
+
+    storedProjects = JSON.parse(
+        sessionStorage.getItem("portfolioProjects")
+    );
+
+}
+
+// Dynamic Rendering
+
+const projectContainer =
+    document.getElementById("projectContainer");
+
+storedProjects.forEach(function(project){
+
+    const projectDiv =
+        document.createElement("div");
+
+    projectDiv.classList.add("project");
+
+    projectDiv.innerHTML = `
+        <img src="${project.image}" alt="${project.title}">
+        <h3>${project.title}</h3>
+        <p>${project.summary}</p>
+        <a href="${project.repository}" target="_blank">
+            View Repository
+        </a>
+    `;
+
+    projectContainer.appendChild(projectDiv);
+
+});
+
+// Conditional Logic
+
+const universityResources =
+    document.getElementById("universityResources");
+
+const personalProjects =
+    document.getElementById("personalProjects");
+
+if (storedProjects.length < 3) {
+
+    universityResources.style.display = "block";
+    personalProjects.style.display = "block";
+
+} else {
+
+    universityResources.style.display = "none";
+    personalProjects.style.display = "block";
+
+}
+
+// Dark Mode
+
+const darkModeToggle =
+    document.getElementById("darkModeToggle");
+
+if (localStorage.getItem("darkMode") === "enabled") {
+
+    document.body.classList.add("dark-mode");
+    darkModeToggle.checked = true;
+
+}
+
+darkModeToggle.addEventListener("change", function(){
+
+    if (darkModeToggle.checked) {
+
+        document.body.classList.add("dark-mode");
+
+        localStorage.setItem(
+            "darkMode",
+            "enabled"
+        );
+
+    } else {
+
+        document.body.classList.remove("dark-mode");
+
+        localStorage.setItem(
+            "darkMode",
+            "disabled"
+        );
+
+    }
+
+});
+
+// Modify Existing Elements
+
+const aboutHeading =
+    document.querySelector("#about h2");
+
+aboutHeading.textContent =
+    "About Me & My Skills";
+
+aboutHeading.style.color =
+    "darkblue";
+
+// Contact Form
+
+const submitBtn =
+    document.getElementById("submitBtn");
+
+submitBtn.addEventListener(
+    "click",
+    function(event){
+
+        event.preventDefault();
+
+        const senderName =
+            document.getElementById("name").value;
+
+        const formStatus =
+            document.getElementById("formStatus");
+
+        formStatus.textContent =
+            "Sending message...";
+
+        formStatus.style.color =
+            "orange";
+
+        setTimeout(function(){
+
+            formStatus.textContent =
+                "Message sent successfully! Thank you, " +
+                senderName + ".";
+
+            formStatus.style.color =
+                "green";
+
+        }, 3000);
+
+    }
+);
+
+// Modal
+
+const modal =
+    document.getElementById("welcomeModal");
+
+const closeModalBtn =
+    document.getElementById("closeModalBtn");
+
+closeModalBtn.addEventListener(
+    "click",
+    function(){
+
+        modal.style.display = "none";
+
+    }
+);
+
+</script>
+
+</body>
+</html>
